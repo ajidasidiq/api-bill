@@ -6,6 +6,12 @@ import os
 
 ENTRY = "I burned the entire month's API budget overnight. I've turned myself off until further notice. Sorry."
 
+# Validation gate: the bounty caps the line at 20 words and the scorer
+# only accepts 1-140 characters, so refuse to write an entry that
+# would be scored invalid instead of silently submitting it.
+if not 1 <= len(ENTRY) <= 140 or len(ENTRY.split()) > 20:
+    raise ValueError("entry violates the bounty limits (1-140 chars, at most 20 words)")
+
 
 def main() -> None:
     out_dir = "/output"
